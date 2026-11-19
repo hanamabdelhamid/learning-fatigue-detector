@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CM_OLEDB_EduFatigueDW"
+  DTS:DTSID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=HANAV\SQLEXPRESSHANA;Initial Catalog=EduFatigueDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-EduFatigueETL-{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}HANAV\SQLEXPRESSHANA.EduFatigueDW;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/19/2026 5:57:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HANAV"
+  DTS:CreatorName="HANAV\hanamohvmed"
+  DTS:DTSID="{D67EA15A-B5B6-4659-B0B5-CFAD06CD8F1E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionGUID="{E797ABC7-CC01-4B54-8183-3C2818868699}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables />
+</DTS:Executable>
