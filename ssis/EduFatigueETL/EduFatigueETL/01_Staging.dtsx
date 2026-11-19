@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/19/2026 5:52:47 PM"
@@ -11,9 +11,1182 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionGUID="{AC6BF9AF-786F-43C0-8A9C-A7B98C0E04EB}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{E9020D8A-B8E0-4D25-B9FC-C5F5B2D5F102}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AB1861E7-3B1E-4FD6-A07A-8013C83E7F15}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Merged Dataset"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8DC14F9B-8014-4BF6-82F3-5DAF1EEBF5A1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Merged Dataset"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="FFS - Read Merged Dataset"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Connections[FlatFileConnection]"
+                  connectionManagerID="{524310CF-08F3-46BD-9741-B43A7A247A95}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_FF_Dataset]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Row]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Row]"
+                      length="20"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Row]"
+                      name="Row"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Anon Student Id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Anon Student Id]"
+                      length="20"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Anon Student Id]"
+                      name="Anon Student Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem Hierarchy]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Problem Hierarchy]"
+                      length="200"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem Hierarchy]"
+                      name="Problem Hierarchy"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Problem Name]"
+                      length="100"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem Name]"
+                      name="Problem Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem View]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Problem View]"
+                      length="10"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem View]"
+                      name="Problem View"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step Name]"
+                      length="200"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Name]"
+                      name="Step Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Start Time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step Start Time]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Start Time]"
+                      name="Step Start Time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[First Transaction Time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[First Transaction Time]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[First Transaction Time]"
+                      name="First Transaction Time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct Transaction Time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Correct Transaction Time]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct Transaction Time]"
+                      name="Correct Transaction Time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step End Time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step End Time]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step End Time]"
+                      name="Step End Time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Duration (sec)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step Duration (sec)]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Duration (sec)]"
+                      name="Step Duration (sec)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct Step Duration (sec)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Correct Step Duration (sec)]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct Step Duration (sec)]"
+                      name="Correct Step Duration (sec)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Error Step Duration (sec)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Error Step Duration (sec)]"
+                      length="30"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Error Step Duration (sec)]"
+                      name="Error Step Duration (sec)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct First Attempt]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Correct First Attempt]"
+                      length="5"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct First Attempt]"
+                      name="Correct First Attempt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Incorrects]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Incorrects]"
+                      length="10"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Incorrects]"
+                      name="Incorrects"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Hints]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Hints]"
+                      length="10"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Hints]"
+                      name="Hints"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Corrects]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Corrects]"
+                      length="10"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Corrects]"
+                      name="Corrects"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[KC(Default)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[KC(Default)]"
+                      length="2000"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[KC(Default)]"
+                      name="KC(Default)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Opportunity(Default)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Opportunity(Default)]"
+                      length="200"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Opportunity(Default)]"
+                      name="Opportunity(Default)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Row]"
+                      dataType="wstr"
+                      length="20"
+                      name="Row" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Anon Student Id]"
+                      dataType="wstr"
+                      length="20"
+                      name="Anon Student Id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Problem Hierarchy]"
+                      dataType="wstr"
+                      length="200"
+                      name="Problem Hierarchy" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Problem Name]"
+                      dataType="wstr"
+                      length="100"
+                      name="Problem Name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Problem View]"
+                      dataType="wstr"
+                      length="10"
+                      name="Problem View" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step Name]"
+                      dataType="wstr"
+                      length="200"
+                      name="Step Name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step Start Time]"
+                      dataType="wstr"
+                      length="30"
+                      name="Step Start Time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[First Transaction Time]"
+                      dataType="wstr"
+                      length="30"
+                      name="First Transaction Time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Correct Transaction Time]"
+                      dataType="wstr"
+                      length="30"
+                      name="Correct Transaction Time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step End Time]"
+                      dataType="wstr"
+                      length="30"
+                      name="Step End Time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Step Duration (sec)]"
+                      dataType="wstr"
+                      length="30"
+                      name="Step Duration (sec)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Correct Step Duration (sec)]"
+                      dataType="wstr"
+                      length="30"
+                      name="Correct Step Duration (sec)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Error Step Duration (sec)]"
+                      dataType="wstr"
+                      length="30"
+                      name="Error Step Duration (sec)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Correct First Attempt]"
+                      dataType="wstr"
+                      length="5"
+                      name="Correct First Attempt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Incorrects]"
+                      dataType="wstr"
+                      length="10"
+                      name="Incorrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Hints]"
+                      dataType="wstr"
+                      length="10"
+                      name="Hints" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Corrects]"
+                      dataType="wstr"
+                      length="10"
+                      name="Corrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[KC(Default)]"
+                      dataType="wstr"
+                      length="2000"
+                      name="KC(Default)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].ExternalColumns[Opportunity(Default)]"
+                      dataType="wstr"
+                      length="200"
+                      name="Opportunity(Default)" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLEDB - Load Staging"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_StepAttempt]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Incorrects]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Incorrects"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[Incorrects]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Incorrects]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Hints]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Hints"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[Hints]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Hints]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Corrects]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Corrects"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[Corrects]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Corrects]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Row]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Row"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Row]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Anon Student Id]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Anon Student Id"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[AnonStudentId]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Anon Student Id]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Problem Hierarchy]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Problem Hierarchy"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ProblemHierarchy]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem Hierarchy]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Problem Name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Problem Name"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ProblemName]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem Name]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Problem View]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Problem View"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ProblemView]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Problem View]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Step Name]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Step Name"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepName]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Name]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Step Start Time]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Step Start Time"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepStartTime]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Start Time]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[First Transaction Time]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="First Transaction Time"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[FirstTransactionTime]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[First Transaction Time]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Correct Transaction Time]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Correct Transaction Time"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[CorrectTransactionTime]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct Transaction Time]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Step End Time]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Step End Time"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepEndTime]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step End Time]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Step Duration (sec)]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Step Duration (sec)"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepDuration]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Step Duration (sec)]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Correct Step Duration (sec)]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Correct Step Duration (sec)"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[CorrectStepDuration]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct Step Duration (sec)]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Error Step Duration (sec)]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Error Step Duration (sec)"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ErrorStepDuration]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Error Step Duration (sec)]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Correct First Attempt]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="Correct First Attempt"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[CorrectFirstAttempt]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Correct First Attempt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[KC(Default)]"
+                      cachedDataType="wstr"
+                      cachedLength="2000"
+                      cachedName="KC(Default)"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[KCDefault]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[KC(Default)]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].Columns[Opportunity(Default)]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Opportunity(Default)"
+                      externalMetadataColumnId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[OpportunityDefault]"
+                      lineageId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output].Columns[Opportunity(Default)]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
+                      dataType="wstr"
+                      length="20"
+                      name="RowID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[AnonStudentId]"
+                      dataType="wstr"
+                      length="20"
+                      name="AnonStudentId" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="200"
+                      name="ProblemHierarchy" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ProblemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProblemName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ProblemView]"
+                      dataType="wstr"
+                      length="10"
+                      name="ProblemView" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepName]"
+                      dataType="wstr"
+                      length="200"
+                      name="StepName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepStartTime]"
+                      dataType="wstr"
+                      length="30"
+                      name="StepStartTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[FirstTransactionTime]"
+                      dataType="wstr"
+                      length="30"
+                      name="FirstTransactionTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[CorrectTransactionTime]"
+                      dataType="wstr"
+                      length="30"
+                      name="CorrectTransactionTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepEndTime]"
+                      dataType="wstr"
+                      length="30"
+                      name="StepEndTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[StepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      name="StepDuration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[CorrectStepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      name="CorrectStepDuration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[ErrorStepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      name="ErrorStepDuration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[CorrectFirstAttempt]"
+                      dataType="wstr"
+                      length="5"
+                      name="CorrectFirstAttempt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[Incorrects]"
+                      dataType="wstr"
+                      length="10"
+                      name="Incorrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[Hints]"
+                      dataType="wstr"
+                      length="10"
+                      name="Hints" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[Corrects]"
+                      dataType="wstr"
+                      length="10"
+                      name="Corrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[KCDefault]"
+                      dataType="wstr"
+                      length="2000"
+                      name="KCDefault" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[OpportunityDefault]"
+                      dataType="wstr"
+                      length="200"
+                      name="OpportunityDefault" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input].ExternalColumns[LoadedAt]"
+                      dataType="dbTimeStamp2"
+                      name="LoadedAt" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC - Count Dataset Rows">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Merged Dataset.Paths[Flat File Source Output]"
+              endId="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows.Inputs[Row Count Input 1]"
+              name="Flat File Source Output"
+              startId="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\DFT - Load Merged Dataset.Paths[Row Count Output 1]"
+              endId="Package\DFT - Load Merged Dataset\OLEDB - Load Staging.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Clear Staging and Rejects"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{17B9E03D-3486-4970-8FC4-82EE818336A9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Clear Staging and Rejects"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.stg_StepAttempt;&#xA;&#xA;&#xA;DELETE FROM dbo.Rejects_StepAttempt;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log Staging Row Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C84F9D3F-B715-4884-9892-6384311DD47F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log Staging Row Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.ETL_RunLog&#xA;    &#xA;(PackageName, RowsRead, LoggedAt)&#xA;&#xA;VALUES&#xA;&#xA;    ('01_Staging', ?, SYSDATETIME());" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1CD45E1B-A1BA-4784-9132-835CCB8996CC}"
+      DTS:From="Package\SQL - Clear Staging and Rejects"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Load Merged Dataset" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{2A2ACE00-9563-47B8-B3D2-77CBD0B44389}"
+      DTS:From="Package\DFT - Load Merged Dataset"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL - Log Staging Row Count" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="228.8,41.6"
+          Id="Package\SQL - Clear Staging and Rejects"
+          TopLeft="156.666658106778,140.399999023676" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\DFT - Load Merged Dataset"
+          TopLeft="173.333323862818,222.733331784473" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="273.999990984798,181.999999023676">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.7333327607975"
+              Start="0,0"
+              End="0,33.2333327607975">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.2333327607975" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="217.6,41.6"
+          Id="Package\SQL - Log Staging Row Count"
+          TopLeft="166.666657560402,313.733331151671" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="276.19999071161,264.333331784474">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.3999993671974"
+              Start="0,0"
+              End="0,41.8999993671974">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.8999993671974" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Merged Dataset">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="208.8,41.6"
+          Id="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset"
+          TopLeft="173.333323862818,104.866665937437" />
+        <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows"
+          TopLeft="182.49999002864,181.999998734395" />
+        <EdgeLayout
+          Id="Package\DFT - Load Merged Dataset.Paths[Flat File Source Output]"
+          TopLeft="279.516656945729,146.466665937437">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.5333327969578"
+              Start="0,0"
+              End="0,28.0333327969578">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.0333327969578" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\DFT - Load Merged Dataset\OLEDB - Load Staging"
+          TopLeft="189.166656331056,261.733331513273" />
+        <EdgeLayout
+          Id="Package\DFT - Load Merged Dataset.Paths[Row Count Output 1]"
+          TopLeft="281.233323179848,223.599998734395">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.1333327788777"
+              Start="0,0"
+              End="0,30.6333327788777">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6333327788777" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Merged Dataset\OLEDB - Load Staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
