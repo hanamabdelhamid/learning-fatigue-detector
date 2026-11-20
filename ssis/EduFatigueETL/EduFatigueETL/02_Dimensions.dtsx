@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/19/2026 5:57:32 PM"
@@ -11,9 +11,2160 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionGUID="{FF507BD0-9F21-451B-B851-E7DB8F4D3BFF}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{350A3969-19AB-4AC4-B1D7-E5AB73F83DF5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Dim_KC"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{C4A987C1-E527-4016-8633-9895EE86FDDC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Dim_KC"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Dim_KC\DER - KCName"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - KCName"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_KC\DER - KCName.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCName.Inputs[Derived Column Input].Columns[KCDefault]"
+                      cachedDataType="wstr"
+                      cachedLength="2000"
+                      cachedName="KCDefault"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\DER - KCName.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="700"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]"
+                      name="KCName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,700)([FINDSTRING](#{Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]},"~~",1) &gt; 0 ? [SUBSTRING](#{Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]},1,[FINDSTRING](#{Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]},"~~",1) - 1) : #{Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,700)(FINDSTRING(KCDefault,"~~",1) &gt; 0 ? SUBSTRING(KCDefault,1,FINDSTRING(KCDefault,"~~",1) - 1) : KCDefault)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\DER - KCName.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_KC\DER - KCShort and Type"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - KCShort and Type"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Inputs[Derived Column Input].Columns[KCName]"
+                      cachedDataType="wstr"
+                      cachedLength="700"
+                      cachedName="KCName"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCShortName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCShortName]"
+                      name="KCShortName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)[LEFT]([LEFT](#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]},11) == "[SkillRule:" ? [SUBSTRING](#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]},2,([FINDSTRING](#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]},";",1) &gt; 0 ? [FINDSTRING](#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]},";",1) - 2 : [LEN](#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]}) - 1)) : #{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]},100)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)LEFT(LEFT(KCName,11) == "[SkillRule:" ? SUBSTRING(KCName,2,(FINDSTRING(KCName,";",1) &gt; 0 ? FINDSTRING(KCName,";",1) - 2 : LEN(KCName) - 1)) : KCName,100)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCType]"
+                      name="KCType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,20)([LEFT](#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]},11) == "[SkillRule:" ? "SkillRule" : "Other")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,20)(LEFT(KCName,11) == "[SkillRule:" ? "SkillRule" : "Other")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_KC\LKP - Existing KCs"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Existing KCs"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_KC]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_KC]) [refTable]
+where [refTable].[KCName] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="KCKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="KCName" dataType="DT_WSTR" length="700" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="KCShortName" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="KCType" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCName]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Inputs[Lookup Input].Columns[KCName]"
+                      cachedDataType="wstr"
+                      cachedLength="700"
+                      cachedName="KCName"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCName]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">KCName</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLEDB Dst - Dim_KC"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Dim_KC]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].Columns[KCName]"
+                      cachedDataType="wstr"
+                      cachedLength="700"
+                      cachedName="KCName"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCName]"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].Columns[KCShortName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="KCShortName"
+                      externalMetadataColumnId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCShortName]"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCShortName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].Columns[KCType]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="KCType"
+                      externalMetadataColumnId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCType]"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCType]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCKey]"
+                      dataType="i4"
+                      name="KCKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCName]"
+                      dataType="wstr"
+                      length="700"
+                      name="KCName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCShortName]"
+                      dataType="wstr"
+                      length="100"
+                      name="KCShortName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input].ExternalColumns[KCType]"
+                      dataType="wstr"
+                      length="20"
+                      name="KCType" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLEDB Src - KCs"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT KCDefault
+FROM dbo.stg_StepAttempt
+WHERE KCDefault IS NOT NULL AND LEN(KCDefault) &gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].ExternalColumns[KCDefault]"
+                      length="2000"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]"
+                      name="KCDefault"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].ExternalColumns[KCDefault]"
+                      dataType="wstr"
+                      length="2000"
+                      name="KCDefault" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output].Columns[KCDefault]"
+                      dataType="wstr"
+                      length="2000"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output].Columns[KCDefault]"
+                      name="KCDefault" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="SRT - Remove Duplicates"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Inputs[Sort Input].Columns[KCDefault]"
+                      cachedDataType="wstr"
+                      cachedLength="2000"
+                      cachedName="KCDefault"
+                      lineageId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Inputs[Sort Input].Columns[KCName]"
+                      cachedDataType="wstr"
+                      cachedLength="700"
+                      cachedName="KCName"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Inputs[Sort Input].Columns[KCShortName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="KCShortName"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCShortName]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Inputs[Sort Input].Columns[KCType]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="KCType"
+                      lineageId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCType]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCDefault]"
+                      dataType="wstr"
+                      length="2000"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCDefault]"
+                      name="KCDefault">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output].Columns[KCDefault]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCName]"
+                      dataType="wstr"
+                      length="700"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCName]"
+                      name="KCName"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output].Columns[KCName]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCShortName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCShortName]"
+                      name="KCShortName">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCShortName]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCType]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output].Columns[KCType]"
+                      name="KCType">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output].Columns[KCType]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Dim_KC.Paths[Derived Column Output]"
+              endId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load Dim_KC\DER - KCName.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load Dim_KC.Paths[Derived Column Output1]"
+              endId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Inputs[Sort Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load Dim_KC\DER - KCShort and Type.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load Dim_KC.Paths[Lookup No Match Output]"
+              endId="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT - Load Dim_KC.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load Dim_KC\DER - KCName.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load Dim_KC\OLEDB Src - KCs.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load Dim_KC.Paths[Sort Output]"
+              endId="Package\DFT - Load Dim_KC\LKP - Existing KCs.Inputs[Lookup Input]"
+              name="Sort Output"
+              startId="Package\DFT - Load Dim_KC\SRT - Remove Duplicates.Outputs[Sort Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Dim_Problem"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{FAC0B754-F71C-45F4-8695-407AEE130300}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Dim_Problem"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Split Hierarchy"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input].Columns[ProblemHierarchy]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="ProblemHierarchy"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]"
+                      name="UnitCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,30)[SUBSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},6,[FINDSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) - 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,30)SUBSTRING(ProblemHierarchy,6,FINDSTRING(ProblemHierarchy,", Section ",1) - 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="40"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]"
+                      name="SectionCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,40)[SUBSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},[FINDSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) + 10,[LEN](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,40)SUBSTRING(ProblemHierarchy,FINDSTRING(ProblemHierarchy,", Section ",1) + 10,LEN(ProblemHierarchy))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Existing Problems"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Problem]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Problem]) [refTable]
+where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].[SectionCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProblemKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UnitCode" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SectionCode" dataType="DT_WSTR" length="40" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProblemName" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProblemHierarchy" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input].Columns[ProblemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProblemName"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ProblemName</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input].Columns[SectionCode]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="SectionCode"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SectionCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input].Columns[UnitCode]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="UnitCode"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">UnitCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLEDB Dst - Dim_Problem"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Dim_Problem]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[ProblemHierarchy]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="ProblemHierarchy"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemHierarchy]"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[ProblemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProblemName"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemName]"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[UnitCode]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="UnitCode"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[UnitCode]"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[SectionCode]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="SectionCode"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[SectionCode]"
+                      lineageId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemKey]"
+                      dataType="i4"
+                      name="ProblemKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[UnitCode]"
+                      dataType="wstr"
+                      length="30"
+                      name="UnitCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[SectionCode]"
+                      dataType="wstr"
+                      length="40"
+                      name="SectionCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemName]"
+                      dataType="wstr"
+                      length="30"
+                      name="ProblemName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProblemHierarchy" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLEDB Src - Problems"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT ProblemHierarchy, ProblemName
+FROM dbo.stg_StepAttempt</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
+                      length="200"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
+                      name="ProblemHierarchy"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
+                      length="100"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]"
+                      name="ProblemName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="200"
+                      name="ProblemHierarchy" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProblemName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
+                      name="ProblemHierarchy" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
+                      name="ProblemName" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Dim_Problem.Paths[Derived Column Output]"
+              endId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load Dim_Problem.Paths[Lookup No Match Output]"
+              endId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Dim_Student"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2ACC852F-996A-4388-8CE0-925A79B1E856}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Dim_Student"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLEDB Dst - Dim_Student"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Dim_Student]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input].Columns[AnonStudentId]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AnonStudentId"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input].ExternalColumns[StudentID]"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output].Columns[AnonStudentId]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input].ExternalColumns[StudentKey]"
+                      dataType="i4"
+                      name="StudentKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input].ExternalColumns[StudentID]"
+                      dataType="wstr"
+                      length="20"
+                      name="StudentID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input].ExternalColumns[FirstActivityDate]"
+                      dataType="dbDate"
+                      name="FirstActivityDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input].ExternalColumns[TotalSteps]"
+                      dataType="i4"
+                      name="TotalSteps" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLEDB Src - New Students"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT s.AnonStudentId
+FROM dbo.stg_StepAttempt s
+WHERE s.AnonStudentId IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM dbo.Dim_Student d WHERE d.StudentID = s.AnonStudentId)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output].Columns[AnonStudentId]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output].ExternalColumns[AnonStudentId]"
+                      length="20"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output].Columns[AnonStudentId]"
+                      name="AnonStudentId"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output].ExternalColumns[AnonStudentId]"
+                      dataType="wstr"
+                      length="20"
+                      name="AnonStudentId" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output].Columns[AnonStudentId]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output].Columns[AnonStudentId]"
+                      name="AnonStudentId" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Dim_Student.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load Dim_Student\OLEDB Src - New Students.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A46D0692-CCC1-42AB-BCAA-7BCD315F0C2D}"
+      DTS:From="Package\DFT - Load Dim_Student"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Load Dim_Problem" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{46D8B6E1-6A52-439C-A451-097D899C32D7}"
+      DTS:From="Package\DFT - Load Dim_Problem"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DFT - Load Dim_KC" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="197.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Dim_Student"
+          TopLeft="218.124990249053,104.684209376904" />
+        <NodeLayout
+          Size="200.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Dim_Problem"
+          TopLeft="214.999990388751,233.999997430726" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="316.062490318902,147.350876043571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,86.6491213871557"
+              Start="0,0"
+              End="0,79.1491213871557">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,79.1491213871557" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC"
+          TopLeft="228.124989802018,358.526311852926" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="315.729156762051,276.666664097393">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81.8596477555327"
+              Start="0,0"
+              End="0,74.3596477555327">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,74.3596477555327" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Dim_Student">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="210.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Dim_Student\OLEDB Src - New Students"
+          TopLeft="205.624990807846,75.9473675871655" />
+        <NodeLayout
+          Size="205.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student"
+          TopLeft="201.249991003424,236.052628987136" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Student.Paths[OLE DB Source Output]"
+          TopLeft="307.437490905635,118.614034253832">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,117.438594733304"
+              Start="0,0"
+              End="0,109.938594733304">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,109.938594733304" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Student\OLEDB Src - New Students">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load Dim_Problem">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="189.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Dim_Problem\OLEDB Src - Problems"
+          TopLeft="291.666657974323,40.9999987781048" />
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Dim_Problem\DER - Split Hierarchy"
+          TopLeft="293.999991238117,197.99999409914" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
+          TopLeft="385.499991272887,83.6666654447715">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,114.333328654369"
+              Start="0,0"
+              End="0,106.833328654369">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,106.833328654369" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Dim_Problem\LKP - Existing Problems"
+          TopLeft="293.333324591319,353.999989449978" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[Derived Column Output]"
+          TopLeft="387.666657914718,240.666660765807">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,113.333328684171"
+              Start="0,0"
+              End="0,105.833328684171">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,105.833328684171" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="208,42.6666666666667"
+          Id="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
+          TopLeft="685.333312908809,201.999993979931" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[Lookup No Match Output]"
+          TopLeft="421.777769035763,353.999989449978">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="367.555543873046,-109.33332880338"
+              Start="0,0"
+              End="367.555543873046,-101.83332880338">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-40.2681141078904" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-40.2681141078904"
+                    Point2="0,-44.2681141078904"
+                    Point3="4,-44.2681141078904" />
+                  <mssgle:LineSegment
+                    End="363.555543873046,-44.2681141078904" />
+                  <mssgle:CubicBezierSegment
+                    Point1="363.555543873046,-44.2681141078904"
+                    Point2="367.555543873046,-44.2681141078904"
+                    Point3="367.555543873046,-48.2681141078904" />
+                  <mssgle:LineSegment
+                    End="367.555543873046,-101.83332880338" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="127.971385217773,-39.2681141078904,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Src - Problems">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Problem\LKP - Existing Problems">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Problem]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load Dim_KC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC\OLEDB Src - KCs"
+          TopLeft="463.999986171723,71.9999978542328" />
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC\DER - KCName"
+          TopLeft="470.999985963107,184.99999448657" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[OLE DB Source Output]"
+          TopLeft="547.166652734081,114.6666645209">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,70.333329965671"
+              Start="0,0"
+              End="0,62.833329965671">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,62.833329965671" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="198.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC\DER - KCShort and Type"
+          TopLeft="445.999986708165,272.999991863966" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output]"
+          TopLeft="546.833319668969,227.666661153237">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.3333307107291"
+              Start="0,0"
+              End="0,37.8333307107291">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.8333307107291" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="202.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC\SRT - Remove Duplicates"
+          TopLeft="441.999986827374,365.99998909235" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output1]"
+          TopLeft="544.333320101103,315.666658530633">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.3333305617172"
+              Start="0,0"
+              End="0,42.8333305617172">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.8333305617172" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="169.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC\LKP - Existing KCs"
+          TopLeft="464.999986141921,489.999985396862" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Sort Output]"
+          TopLeft="546.499986484647,408.666655759017">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81.3333296378456"
+              Start="0,0"
+              End="0,73.8333296378456">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,73.8333296378456" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="184,42.6666666666667"
+          Id="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC"
+          TopLeft="462.999986201525,622.999981433154" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Lookup No Match Output]"
+          TopLeft="552.333319505056,532.666652063529">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,90.3333293696246"
+              Start="0,0"
+              End="0,82.8333293696246">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,82.8333293696246" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,35.6119771848123,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_KC\OLEDB Src - KCs">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_KC\LKP - Existing KCs">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_KC]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
