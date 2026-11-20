@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{E9020D8A-B8E0-4D25-B9FC-C5F5B2D5F102}">
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{1A86A00E-C071-49F9-8DD1-9EE97CCD3DCC}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -1053,27 +1053,31 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="228.8,41.6"
-          Id="Package\SQL - Clear Staging and Rejects"
-          TopLeft="156.666658106778,140.399999023676" />
-        <NodeLayout
           Size="207.2,41.6"
           Id="Package\DFT - Load Merged Dataset"
-          TopLeft="173.333323862818,222.733331784473" />
+          TopLeft="101.538455990645,209.399998543858" />
+        <NodeLayout
+          Size="228.8,41.6"
+          Id="Package\SQL - Clear Staging and Rejects"
+          TopLeft="98.3333279606373,123.733332472907" />
+        <NodeLayout
+          Size="217.6,41.6"
+          Id="Package\SQL - Log Staging Row Count"
+          TopLeft="99.9999945362412,300.399997911056" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="273.999990984798,181.999999023676">
+          TopLeft="208.935891975641,165.333332472907">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,40.7333327607975"
+              EndConnector="0,44.0666660709507"
               Start="0,0"
-              End="0,33.2333327607975">
+              End="0,36.5666660709507">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.2333327607975" />
+                    End="0,36.5666660709507" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1082,24 +1086,20 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="217.6,41.6"
-          Id="Package\SQL - Log Staging Row Count"
-          TopLeft="166.666657560402,313.733331151671" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="276.19999071161,264.333331784474">
+          TopLeft="206.969225263443,250.999998543858">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.3999993671974"
+              EndConnector="0,49.3999993671979"
               Start="0,0"
-              End="0,41.8999993671974">
+              End="0,41.8999993671979">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,41.8999993671974" />
+                    End="0,41.8999993671979" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1117,27 +1117,31 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="208.8,41.6"
-          Id="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset"
-          TopLeft="173.333323862818,104.866665937437" />
-        <NodeLayout
           Size="197.6,41.6"
           Id="Package\DFT - Load Merged Dataset\RC - Count Dataset Rows"
-          TopLeft="182.49999002864,181.999998734395" />
+          TopLeft="101.730763672445,146.666665646765" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\DFT - Load Merged Dataset\OLEDB - Load Staging"
+          TopLeft="106.474353156857,213.066665185028" />
+        <NodeLayout
+          Size="208.8,41.6"
+          Id="Package\DFT - Load Merged Dataset\FFS - Read Merged Dataset"
+          TopLeft="95.1281999306294,59.533332919346" />
         <EdgeLayout
-          Id="Package\DFT - Load Merged Dataset.Paths[Flat File Source Output]"
-          TopLeft="279.516656945729,146.466665937437">
+          Id="Package\DFT - Load Merged Dataset.Paths[Row Count Output 1]"
+          TopLeft="199.502558414651,188.266665646765">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,35.5333327969578"
+              EndConnector="0,24.7999995382631"
               Start="0,0"
-              End="0,28.0333327969578">
+              End="0,17.2999995382631">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,28.0333327969578" />
+                    End="0,17.2999995382631" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1146,24 +1150,20 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="184,41.6"
-          Id="Package\DFT - Load Merged Dataset\OLEDB - Load Staging"
-          TopLeft="189.166656331056,261.733331513273" />
         <EdgeLayout
-          Id="Package\DFT - Load Merged Dataset.Paths[Row Count Output 1]"
-          TopLeft="281.233323179848,223.599998734395">
+          Id="Package\DFT - Load Merged Dataset.Paths[Flat File Source Output]"
+          TopLeft="200.029481801537,101.133332919346">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.1333327788777"
+              EndConnector="0,45.5333327274192"
               Start="0,0"
-              End="0,30.6333327788777">
+              End="0,38.0333327274192">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.6333327788777" />
+                    End="0,38.0333327274192" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
