@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{D7B40EFE-67DF-48F3-8630-2B40336F16AD}">
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{1FF44D75-6CA3-43FD-B28F-524D6A760EF7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -986,7 +986,7 @@ where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\DFT - Load Dim_Problem\83:invalid};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]};</property>
+                  name="ParameterMap">#{Package\DFT - Load Dim_Problem\120:invalid};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1721,29 +1721,29 @@ WHERE s.AnonStudentId IS NOT NULL
         <NodeLayout
           Size="176,42.4"
           Id="Package\DFT - Load Dim_KC"
-          TopLeft="231.458322953226,329.059645391167" />
+          TopLeft="135.945507658995,272.649389407415" />
         <NodeLayout
           Size="200.8,42.4"
           Id="Package\DFT - Load Dim_Problem"
-          TopLeft="214.999990388751,233.999997430726" />
+          TopLeft="126.538456760538,184.666664440451" />
         <NodeLayout
           Size="197.6,42.4"
           Id="Package\DFT - Load Dim_Student"
-          TopLeft="218.958323536855,142.817542445063" />
+          TopLeft="122.099354470021,103.484209385249" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="316.579156962803,185.217542445063">
+          TopLeft="223.91890561528,145.884209385249">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,48.7824549856631"
+              EndConnector="0,38.7824550552018"
               Start="0,0"
-              End="0,41.2824549856631">
+              End="0,31.2824550552018">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,41.2824549856631" />
+                    End="0,31.2824550552018" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1754,18 +1754,18 @@ WHERE s.AnonStudentId IS NOT NULL
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="317.429156670989,276.399997430726">
+          TopLeft="225.441982209767,227.066664440451">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,52.6596479604409"
+              EndConnector="0,45.5827249669643"
               Start="0,0"
-              End="0,45.1596479604409">
+              End="0,38.0827249669643">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,45.1596479604409" />
+                    End="0,38.0827249669643" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1785,145 +1785,137 @@ WHERE s.AnonStudentId IS NOT NULL
         <NodeLayout
           Size="184,42.4"
           Id="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC"
-          TopLeft="339.666659606828,580.533315061795" />
+          TopLeft="143.897431754786,434.302548010034" />
         <NodeLayout
           Size="198.4,42.4"
           Id="Package\DFT - Load Dim_KC\DER - KCShort and Type"
-          TopLeft="339.333325869508,316.333324895965" />
+          TopLeft="139.33332884974,215.87178793142" />
         <NodeLayout
           Size="169.6,42.4"
           Id="Package\DFT - Load Dim_KC\LKP - Existing KCs"
-          TopLeft="347.499992561838,493.466652039422" />
+          TopLeft="152.11538008868,361.697423233706" />
         <NodeLayout
           Size="202.4,42.4"
           Id="Package\DFT - Load Dim_KC\SRT - Remove Duplicates"
-          TopLeft="336.166659276519,417.133322070109" />
+          TopLeft="140.474354500254,296.59486232781" />
         <NodeLayout
           Size="164,42.4"
           Id="Package\DFT - Load Dim_KC\OLEDB Src - KCs"
-          TopLeft="347.333325879442,130.933330777751" />
+          TopLeft="153.717944149151,65.2410240643349" />
         <NodeLayout
           Size="154.4,42.4"
           Id="Package\DFT - Load Dim_KC\DER - KCName"
-          TopLeft="355.99999224643,217.066660930249" />
+          TopLeft="162.8461489708,144.220508169587" />
         <EdgeLayout
           Id="Package\DFT - Load Dim_KC.Paths[OLE DB Source Output]"
-          TopLeft="431.266659062936,173.333330777751">
+          TopLeft="237.882046559976,107.641024064335">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.7333301524979"
+              EndConnector="0,36.5794841052524"
               Start="0,0"
-              End="0,36.2333301524979">
+              End="0,29.0794841052524">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.2333301524979" />
+                    End="0,29.0794841052524" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Dim_KC.Paths[Lookup No Match Output]"
-          TopLeft="431.983326084333,535.866652039422">
+          TopLeft="236.406405921733,404.097423233706">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.6666630223732"
+              EndConnector="0,30.2051247763281"
               Start="0,0"
-              End="0,37.1666630223732">
+              End="0,22.7051247763281">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,37.1666630223732" />
+                    End="0,22.7051247763281" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,12.7786440111866,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,5.54787488816405,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output1]"
-          TopLeft="437.949992573013,358.733324895965">
+          TopLeft="240.103841674997,258.27178793142">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,58.3999971741439"
+              EndConnector="0,38.3230743963904"
               Start="0,0"
-              End="0,50.8999971741439">
+              End="0,30.8230743963904">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,50.8999971741439" />
+                    End="0,30.8230743963904" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output]"
-          TopLeft="435.866659057969,259.466660930249">
+          TopLeft="239.28973891027,186.620508169587">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,56.8666639657157"
+              EndConnector="0,29.2512797618327"
               Start="0,0"
-              End="0,49.3666639657157">
+              End="0,21.7512797618327">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,49.3666639657157" />
+                    End="0,21.7512797618327" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Dim_KC.Paths[Sort Output]"
-          TopLeft="434.833325919178,459.533322070109">
+          TopLeft="239.294867294467,338.99486232781">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,33.9333299693134"
+              EndConnector="0,22.7025609058954"
               Start="0,0"
-              End="0,26.4333299693134">
+              End="0,15.2025609058954">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.4333299693134" />
+                    End="0,15.2025609058954" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1979,6 +1971,10 @@ WHERE s.AnonStudentId IS NOT NULL
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="204,41.6"
+          Id="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
+          TopLeft="253.600003251764,362.533326903449" />
+        <NodeLayout
           Size="176.8,41.6"
           Id="Package\DFT - Load Dim_Problem\DER - Split Hierarchy"
           TopLeft="268.166659316255,201.4666607417" />
@@ -1987,9 +1983,31 @@ WHERE s.AnonStudentId IS NOT NULL
           Id="Package\DFT - Load Dim_Problem\LKP - Existing Problems"
           TopLeft="264.999992806051,277.73332331366" />
         <NodeLayout
-          Size="204,41.6"
-          Id="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
-          TopLeft="253.600003251764,362.533326903449" />
+          Size="204.8,41.6"
+          Id="Package\DFT - Load Dim_Problem\OLE DB Source - Problems"
+          TopLeft="249.999986340603,120.933333031999" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
+          TopLeft="354.483322828429,162.533333031999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.9333277097011"
+              Start="0,0"
+              End="0,31.4333277097011">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.4333277097011" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Dim_Problem.Paths[Lookup No Match Output]"
           TopLeft="358.899998028907,320.13332331366">
@@ -2036,35 +2054,22 @@ WHERE s.AnonStudentId IS NOT NULL
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="204.8,41.6"
-          Id="Package\DFT - Load Dim_Problem\OLE DB Source - Problems"
-          TopLeft="249.999986340603,120.933333031999" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
-          TopLeft="354.483322828429,162.533333031999">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.9333277097011"
-              Start="0,0"
-              End="0,31.4333277097011">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.4333277097011" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\DFT - Load Dim_Problem\LKP - Existing Problems">
     <Properties>
@@ -2089,15 +2094,10 @@ WHERE s.AnonStudentId IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem">
+    design-time-name="Package\DFT - Load Dim_Problem\OLE DB Source - Problems">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -2105,13 +2105,13 @@ WHERE s.AnonStudentId IS NOT NULL
     design-time-name="Package\DFT - Load Dim_Student">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="210.666666666667,42.6666666666667"
+          Size="210.4,42.4"
           Id="Package\DFT - Load Dim_Student\OLEDB Src - New Students"
           TopLeft="205.624990807846,75.9473675871655" />
         <NodeLayout
-          Size="205.333333333334,42.6666666666667"
+          Size="205.6,42.4"
           Id="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student"
           TopLeft="201.249991003424,236.052628987136" />
         <EdgeLayout
@@ -2133,9 +2133,7 @@ WHERE s.AnonStudentId IS NOT NULL
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -2164,14 +2162,6 @@ WHERE s.AnonStudentId IS NOT NULL
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_Problem\OLE DB Source - Problems">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
