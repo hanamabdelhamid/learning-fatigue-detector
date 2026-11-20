@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{350A3969-19AB-4AC4-B1D7-E5AB73F83DF5}">
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{D7B40EFE-67DF-48F3-8630-2B40336F16AD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -840,9 +840,9 @@ WHERE KCDefault IS NOT NULL AND LEN(KCDefault) &gt; 0</property>
                     <inputColumn
                       refId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input].Columns[ProblemHierarchy]"
                       cachedDataType="wstr"
-                      cachedLength="200"
+                      cachedLength="100"
                       cachedName="ProblemHierarchy"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -869,7 +869,7 @@ WHERE KCDefault IS NOT NULL AND LEN(KCDefault) &gt; 0</property>
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,30)[SUBSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},6,[FINDSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) - 6)</property>
+                          name="Expression">(DT_WSTR,30)[SUBSTRING](#{Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},6,[FINDSTRING](#{Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) - 6)</property>
                         <property
                           containsID="true"
                           dataType="System.String"
@@ -892,7 +892,7 @@ WHERE KCDefault IS NOT NULL AND LEN(KCDefault) &gt; 0</property>
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,40)[SUBSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},[FINDSTRING](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) + 10,[LEN](#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]}))</property>
+                          name="Expression">(DT_WSTR,40)[SUBSTRING](#{Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},[FINDSTRING](#{Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) + 10,[LEN](#{Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]}))</property>
                         <property
                           containsID="true"
                           dataType="System.String"
@@ -986,7 +986,7 @@ where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]};</property>
+                  name="ParameterMap">#{Package\DFT - Load Dim_Problem\83:invalid};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[UnitCode]};#{Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Outputs[Derived Column Output].Columns[SectionCode]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1012,9 +1012,9 @@ where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].
                     <inputColumn
                       refId="Package\DFT - Load Dim_Problem\LKP - Existing Problems.Inputs[Lookup Input].Columns[ProblemName]"
                       cachedDataType="wstr"
-                      cachedLength="100"
+                      cachedLength="30"
                       cachedName="ProblemName"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]">
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -1106,6 +1106,148 @@ where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].
               </outputs>
             </component>
             <component
+              refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source - Problems"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
+    
+CAST(ProblemHierarchy AS NVARCHAR(100))
+        
+AS ProblemHierarchy,
+
+    
+CAST(ProblemName AS NVARCHAR(30))
+        
+AS ProblemName
+
+
+FROM dbo.stg_StepAttempt;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
+                      length="100"
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
+                      name="ProblemHierarchy"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
+                      length="30"
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]"
+                      name="ProblemName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProblemHierarchy" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
+                      dataType="wstr"
+                      length="30"
+                      name="ProblemName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
+                      name="ProblemHierarchy" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
+                      name="ProblemName" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
@@ -1180,17 +1322,17 @@ where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].
                     <inputColumn
                       refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[ProblemHierarchy]"
                       cachedDataType="wstr"
-                      cachedLength="200"
+                      cachedLength="100"
                       cachedName="ProblemHierarchy"
                       externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemHierarchy]"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
                     <inputColumn
                       refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[ProblemName]"
                       cachedDataType="wstr"
-                      cachedLength="100"
+                      cachedLength="30"
                       cachedName="ProblemName"
                       externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].ExternalColumns[ProblemName]"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]" />
+                      lineageId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]" />
                     <inputColumn
                       refId="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem.Inputs[OLE DB Destination Input].Columns[UnitCode]"
                       cachedDataType="wstr"
@@ -1260,137 +1402,6 @@ where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].
                 </output>
               </outputs>
             </component>
-            <component
-              refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems"
-              componentClassID="Microsoft.OLEDBSource"
-              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
-              description="OLE DB Source"
-              name="OLEDB Src - Problems"
-              usesDispositions="true"
-              version="7">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset"></property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the variable that contains the name of the database object used to open a rowset."
-                  name="OpenRowsetVariable"></property>
-                <property
-                  dataType="System.String"
-                  description="The SQL command to be executed."
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT ProblemHierarchy, ProblemName
-FROM dbo.stg_StepAttempt</property>
-                <property
-                  dataType="System.String"
-                  description="The variable that contains the SQL command to be executed."
-                  name="SqlCommandVariable"></property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Forces the use of the DefaultCodePage property value when describing character data."
-                  name="AlwaysUseDefaultCodePage">false</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the mode used to access the database."
-                  name="AccessMode"
-                  typeConverter="AccessMode">2</property>
-                <property
-                  dataType="System.String"
-                  description="The mappings between the parameters in the SQL command and variables."
-                  name="ParameterMapping"></property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Connections[OleDbConnection]"
-                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
-                  description="The OLE DB runtime connection used to access the database."
-                  name="OleDbConnection" />
-              </connections>
-              <outputs>
-                <output
-                  refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output]"
-                  name="OLE DB Source Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
-                      length="200"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
-                      name="ProblemHierarchy"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
-                      length="100"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].Columns[ProblemName]"
-                      name="ProblemName"
-                      truncationRowDisposition="FailComponent" />
-                  </outputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
-                      dataType="wstr"
-                      length="200"
-                      name="ProblemHierarchy" />
-                    <externalMetadataColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
-                      dataType="wstr"
-                      length="100"
-                      name="ProblemName" />
-                  </externalMetadataColumns>
-                </output>
-                <output
-                  refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output]"
-                  isErrorOut="true"
-                  name="OLE DB Source Error Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
-                      dataType="wstr"
-                      length="200"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
-                      name="ProblemHierarchy" />
-                    <outputColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
-                      dataType="wstr"
-                      length="100"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
-                      name="ProblemName" />
-                    <outputColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
           </components>
           <paths>
             <path
@@ -1407,7 +1418,7 @@ FROM dbo.stg_StepAttempt</property>
               refId="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
               endId="Package\DFT - Load Dim_Problem\DER - Split Hierarchy.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
-              startId="Package\DFT - Load Dim_Problem\OLEDB Src - Problems.Outputs[OLE DB Source Output]" />
+              startId="Package\DFT - Load Dim_Problem\OLE DB Source - Problems.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -1708,27 +1719,31 @@ WHERE s.AnonStudentId IS NOT NULL
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="197.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Dim_Student"
-          TopLeft="218.124990249053,104.684209376904" />
+          Size="176,42.4"
+          Id="Package\DFT - Load Dim_KC"
+          TopLeft="231.458322953226,329.059645391167" />
         <NodeLayout
-          Size="200.666666666667,42.6666666666667"
+          Size="200.8,42.4"
           Id="Package\DFT - Load Dim_Problem"
           TopLeft="214.999990388751,233.999997430726" />
+        <NodeLayout
+          Size="197.6,42.4"
+          Id="Package\DFT - Load Dim_Student"
+          TopLeft="218.958323536855,142.817542445063" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="316.062490318902,147.350876043571">
+          TopLeft="316.579156962803,185.217542445063">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,86.6491213871557"
+              EndConnector="0,48.7824549856631"
               Start="0,0"
-              End="0,79.1491213871557">
+              End="0,41.2824549856631">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,79.1491213871557" />
+                    End="0,41.2824549856631" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1737,24 +1752,20 @@ WHERE s.AnonStudentId IS NOT NULL
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="176,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC"
-          TopLeft="228.124989802018,358.526311852926" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="315.729156762051,276.666664097393">
+          TopLeft="317.429156670989,276.399997430726">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,81.8596477555327"
+              EndConnector="0,52.6596479604409"
               Start="0,0"
-              End="0,74.3596477555327">
+              End="0,45.1596479604409">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,74.3596477555327" />
+                    End="0,45.1596479604409" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1767,10 +1778,334 @@ WHERE s.AnonStudentId IS NOT NULL
     </LayoutInfo>
   </Package>
   <TaskHost
+    design-time-name="Package\DFT - Load Dim_KC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="184,42.4"
+          Id="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC"
+          TopLeft="339.666659606828,580.533315061795" />
+        <NodeLayout
+          Size="198.4,42.4"
+          Id="Package\DFT - Load Dim_KC\DER - KCShort and Type"
+          TopLeft="339.333325869508,316.333324895965" />
+        <NodeLayout
+          Size="169.6,42.4"
+          Id="Package\DFT - Load Dim_KC\LKP - Existing KCs"
+          TopLeft="347.499992561838,493.466652039422" />
+        <NodeLayout
+          Size="202.4,42.4"
+          Id="Package\DFT - Load Dim_KC\SRT - Remove Duplicates"
+          TopLeft="336.166659276519,417.133322070109" />
+        <NodeLayout
+          Size="164,42.4"
+          Id="Package\DFT - Load Dim_KC\OLEDB Src - KCs"
+          TopLeft="347.333325879442,130.933330777751" />
+        <NodeLayout
+          Size="154.4,42.4"
+          Id="Package\DFT - Load Dim_KC\DER - KCName"
+          TopLeft="355.99999224643,217.066660930249" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[OLE DB Source Output]"
+          TopLeft="431.266659062936,173.333330777751">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.7333301524979"
+              Start="0,0"
+              End="0,36.2333301524979">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.2333301524979" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Lookup No Match Output]"
+          TopLeft="431.983326084333,535.866652039422">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.6666630223732"
+              Start="0,0"
+              End="0,37.1666630223732">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.1666630223732" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,12.7786440111866,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output1]"
+          TopLeft="437.949992573013,358.733324895965">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.3999971741439"
+              Start="0,0"
+              End="0,50.8999971741439">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.8999971741439" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output]"
+          TopLeft="435.866659057969,259.466660930249">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.8666639657157"
+              Start="0,0"
+              End="0,49.3666639657157">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.3666639657157" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_KC.Paths[Sort Output]"
+          TopLeft="434.833325919178,459.533322070109">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.9333299693134"
+              Start="0,0"
+              End="0,26.4333299693134">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.4333299693134" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_KC\LKP - Existing KCs">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_KC]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_KC\OLEDB Src - KCs">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load Dim_Problem">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\DFT - Load Dim_Problem\DER - Split Hierarchy"
+          TopLeft="268.166659316255,201.4666607417" />
+        <NodeLayout
+          Size="194.4,42.4"
+          Id="Package\DFT - Load Dim_Problem\LKP - Existing Problems"
+          TopLeft="264.999992806051,277.73332331366" />
+        <NodeLayout
+          Size="204,41.6"
+          Id="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
+          TopLeft="253.600003251764,362.533326903449" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[Lookup No Match Output]"
+          TopLeft="358.899998028907,320.13332331366">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.400003589789"
+              Start="0,0"
+              End="0,34.900003589789">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.900003589789" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,11.6453142948945,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[Derived Column Output]"
+          TopLeft="359.383326061153,243.0666607417">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.6666625719603"
+              Start="0,0"
+              End="0,27.1666625719603">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.1666625719603" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204.8,41.6"
+          Id="Package\DFT - Load Dim_Problem\OLE DB Source - Problems"
+          TopLeft="249.999986340603,120.933333031999" />
+        <EdgeLayout
+          Id="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
+          TopLeft="354.483322828429,162.533333031999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.9333277097011"
+              Start="0,0"
+              End="0,31.4333277097011">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.4333277097011" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Problem\LKP - Existing Problems">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Problem]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
     design-time-name="Package\DFT - Load Dim_Student">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="210.666666666667,42.6666666666667"
           Id="Package\DFT - Load Dim_Student\OLEDB Src - New Students"
@@ -1798,12 +2133,27 @@ WHERE s.AnonStudentId IS NOT NULL
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\DFT - Load Dim_Student\OLEDB Src - New Students">
     <Properties>
@@ -1818,351 +2168,10 @@ WHERE s.AnonStudentId IS NOT NULL
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_Student\OLEDB Dst - Dim_Student">
+    design-time-name="Package\DFT - Load Dim_Problem\OLE DB Source - Problems">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\DFT - Load Dim_Problem">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="189.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Dim_Problem\OLEDB Src - Problems"
-          TopLeft="291.666657974323,40.9999987781048" />
-        <NodeLayout
-          Size="181.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Dim_Problem\DER - Split Hierarchy"
-          TopLeft="293.999991238117,197.99999409914" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_Problem.Paths[OLE DB Source Output]"
-          TopLeft="385.499991272887,83.6666654447715">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,114.333328654369"
-              Start="0,0"
-              End="0,106.833328654369">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,106.833328654369" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="194.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Dim_Problem\LKP - Existing Problems"
-          TopLeft="293.333324591319,353.999989449978" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_Problem.Paths[Derived Column Output]"
-          TopLeft="387.666657914718,240.666660765807">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,113.333328684171"
-              Start="0,0"
-              End="0,105.833328684171">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,105.833328684171" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="208,42.6666666666667"
-          Id="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem"
-          TopLeft="685.333312908809,201.999993979931" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_Problem.Paths[Lookup No Match Output]"
-          TopLeft="421.777769035763,353.999989449978">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="367.555543873046,-109.33332880338"
-              Start="0,0"
-              End="367.555543873046,-101.83332880338">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-40.2681141078904" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-40.2681141078904"
-                    Point2="0,-44.2681141078904"
-                    Point3="4,-44.2681141078904" />
-                  <mssgle:LineSegment
-                    End="363.555543873046,-44.2681141078904" />
-                  <mssgle:CubicBezierSegment
-                    Point1="363.555543873046,-44.2681141078904"
-                    Point2="367.555543873046,-44.2681141078904"
-                    Point3="367.555543873046,-48.2681141078904" />
-                  <mssgle:LineSegment
-                    End="367.555543873046,-101.83332880338" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="127.971385217773,-39.2681141078904,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Src - Problems">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_Problem\LKP - Existing Problems">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[Dim_Problem]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_Problem\OLEDB Dst - Dim_Problem">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\DFT - Load Dim_KC">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="164,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC\OLEDB Src - KCs"
-          TopLeft="463.999986171723,71.9999978542328" />
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC\DER - KCName"
-          TopLeft="470.999985963107,184.99999448657" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_KC.Paths[OLE DB Source Output]"
-          TopLeft="547.166652734081,114.6666645209">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,70.333329965671"
-              Start="0,0"
-              End="0,62.833329965671">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,62.833329965671" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="198.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC\DER - KCShort and Type"
-          TopLeft="445.999986708165,272.999991863966" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output]"
-          TopLeft="546.833319668969,227.666661153237">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,45.3333307107291"
-              Start="0,0"
-              End="0,37.8333307107291">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,37.8333307107291" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="202.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC\SRT - Remove Duplicates"
-          TopLeft="441.999986827374,365.99998909235" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_KC.Paths[Derived Column Output1]"
-          TopLeft="544.333320101103,315.666658530633">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,50.3333305617172"
-              Start="0,0"
-              End="0,42.8333305617172">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,42.8333305617172" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="169.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC\LKP - Existing KCs"
-          TopLeft="464.999986141921,489.999985396862" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_KC.Paths[Sort Output]"
-          TopLeft="546.499986484647,408.666655759017">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,81.3333296378456"
-              Start="0,0"
-              End="0,73.8333296378456">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,73.8333296378456" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="184,42.6666666666667"
-          Id="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC"
-          TopLeft="462.999986201525,622.999981433154" />
-        <EdgeLayout
-          Id="Package\DFT - Load Dim_KC.Paths[Lookup No Match Output]"
-          TopLeft="552.333319505056,532.666652063529">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,90.3333293696246"
-              Start="0,0"
-              End="0,82.8333293696246">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,82.8333293696246" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,35.6119771848123,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_KC\OLEDB Src - KCs">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_KC\LKP - Existing KCs">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[Dim_KC]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Dim_KC\OLEDB Dst - Dim_KC">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
