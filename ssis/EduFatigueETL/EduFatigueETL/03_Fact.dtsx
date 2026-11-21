@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/19/2026 5:57:48 PM"
@@ -11,9 +11,2302 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionGUID="{E797ABC7-CC01-4B54-8183-3C2818868699}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{784D6173-D56C-4511-B2C0-BBB76784A854}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Fact"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1EFA1AD3-D84D-4279-B05A-AA5F24108635}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Fact"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Fact\DER - Convert Types"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Convert Types"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[RowID]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="RowID"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[RowID]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[ProblemView]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ProblemView"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemView]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[StepDuration]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="StepDuration"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepDuration]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[CorrectStepDuration]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CorrectStepDuration"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectStepDuration]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[ErrorStepDuration]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ErrorStepDuration"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ErrorStepDuration]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[Incorrects]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Incorrects"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Incorrects]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[Hints]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Hints"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Hints]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[Corrects]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Corrects"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Corrects]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input].Columns[OppFirst]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="OppFirst"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[OppFirst]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[RowIDInt]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[RowIDInt]"
+                      name="RowIDInt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[RowID]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)RowID</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[ProblemViewInt]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[ProblemViewInt]"
+                      name="ProblemViewInt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I2)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemView]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I2)ProblemView</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[StepDurationDec]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[StepDurationDec]"
+                      name="StepDurationDec"
+                      precision="10"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepDuration]}) || [LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepDuration]}) == 0) ? NULL(DT_NUMERIC,10,3) : (DT_NUMERIC,10,3)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepDuration]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(StepDuration) || LEN(StepDuration) == 0) ? NULL(DT_NUMERIC,10,3) : (DT_NUMERIC,10,3)StepDuration</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[CorrectStepDurationDec]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[CorrectStepDurationDec]"
+                      name="CorrectStepDurationDec"
+                      precision="10"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectStepDuration]}) || [LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectStepDuration]}) == 0) ? NULL(DT_NUMERIC,10,3) : (DT_NUMERIC,10,3)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectStepDuration]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(CorrectStepDuration) || LEN(CorrectStepDuration) == 0) ? NULL(DT_NUMERIC,10,3) : (DT_NUMERIC,10,3)CorrectStepDuration</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[ErrorStepDurationDec]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[ErrorStepDurationDec]"
+                      name="ErrorStepDurationDec"
+                      precision="10"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ErrorStepDuration]}) || [LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ErrorStepDuration]}) == 0) ? NULL(DT_NUMERIC,10,3) : (DT_NUMERIC,10,3)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ErrorStepDuration]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(ErrorStepDuration) || LEN(ErrorStepDuration) == 0) ? NULL(DT_NUMERIC,10,3) : (DT_NUMERIC,10,3)ErrorStepDuration</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[IncorrectsInt]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[IncorrectsInt]"
+                      name="IncorrectsInt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I2)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Incorrects]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I2)Incorrects</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[HintsInt]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[HintsInt]"
+                      name="HintsInt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I2)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Hints]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I2)Hints</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[CorrectsInt]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[CorrectsInt]"
+                      name="CorrectsInt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I2)#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Corrects]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I2)Corrects</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[OpportunityInt]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[OpportunityInt]"
+                      name="OpportunityInt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[OppFirst]}) || [LEN](#{Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[OppFirst]}) == 0) ? NULL(DT_I4) : (DT_I4)#{Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[OppFirst]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(OppFirst) || LEN(OppFirst) == 0) ? NULL(DT_I4) : (DT_I4)OppFirst</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\DER - Date Key and Hour"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Date Key and Hour"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\DER - Date Key and Hour.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Date Key and Hour.Inputs[Derived Column Input].Columns[FirstTransactionTS]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="FirstTransactionTS"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load Fact\DER - Date Key and Hour.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)([YEAR](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]}) * 10000 + [MONTH](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]}) * 100 + [DAY](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)(YEAR(FirstTransactionTS) * 10000 + MONTH(FirstTransactionTS) * 100 + DAY(FirstTransactionTS))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output].Columns[StartHour]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output].Columns[StartHour]"
+                      name="StartHour"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_UI1)[DATEPART]("hh",#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_UI1)DATEPART("hh",FirstTransactionTS)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\DER - Date Key and Hour.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\DER - Derive Text Columns"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Derive Text Columns"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input].Columns[ProblemHierarchy]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="ProblemHierarchy"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input].Columns[CorrectFirstAttempt]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="CorrectFirstAttempt"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectFirstAttempt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input].Columns[KCDefault]"
+                      cachedDataType="wstr"
+                      cachedLength="2000"
+                      cachedName="KCDefault"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input].Columns[OpportunityDefault]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="OpportunityDefault"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[UnitCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[UnitCode]"
+                      name="UnitCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,30)[SUBSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},6,[FINDSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) - 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,30)SUBSTRING(ProblemHierarchy,6,FINDSTRING(ProblemHierarchy,", Section ",1) - 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[SectionCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="40"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[SectionCode]"
+                      name="SectionCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,40)[SUBSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},[FINDSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]},", Section ",1) + 10,[LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,40)SUBSTRING(ProblemHierarchy,FINDSTRING(ProblemHierarchy,", Section ",1) + 10,LEN(ProblemHierarchy))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCFirst]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="700"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCFirst]"
+                      name="KCFirst"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,700)(([ISNULL](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]}) || [LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]}) == 0) ? "Unknown KC" : ([FINDSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]},"~~",1) &gt; 0 ? [SUBSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]},1,[FINDSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]},"~~",1) - 1) : #{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,700)((ISNULL(KCDefault) || LEN(KCDefault) == 0) ? "Unknown KC" : (FINDSTRING(KCDefault,"~~",1) &gt; 0 ? SUBSTRING(KCDefault,1,FINDSTRING(KCDefault,"~~",1) - 1) : KCDefault))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCCount]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCCount]"
+                      name="KCCount"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_UI1)(([ISNULL](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]}) || [LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]}) == 0) ? 0 : ([LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]}) - [LEN]([REPLACE](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]},"~~",""))) / 2 + 1)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_UI1)((ISNULL(KCDefault) || LEN(KCDefault) == 0) ? 0 : (LEN(KCDefault) - LEN(REPLACE(KCDefault,"~~",""))) / 2 + 1)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[OppFirst]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[OppFirst]"
+                      name="OppFirst"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,20)(([ISNULL](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]}) || [LEN](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]}) == 0) ? NULL(DT_WSTR,20) : ([FINDSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]},"~~",1) &gt; 0 ? [SUBSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]},1,[FINDSTRING](#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]},"~~",1) - 1) : #{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,20)((ISNULL(OpportunityDefault) || LEN(OpportunityDefault) == 0) ? NULL(DT_WSTR,20) : (FINDSTRING(OpportunityDefault,"~~",1) &gt; 0 ? SUBSTRING(OpportunityDefault,1,FINDSTRING(OpportunityDefault,"~~",1) - 1) : OpportunityDefault))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[Target]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[Target]"
+                      name="Target"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_UI1)(#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectFirstAttempt]} == "1" ? 1 : 0)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_UI1)(CorrectFirstAttempt == "1" ? 1 : 0)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\LKP - KCKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - KCKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT KCKey, KCName FROM dbo.Dim_KC</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT KCKey, KCName FROM dbo.Dim_KC) [refTable]
+where [refTable].[KCName] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="KCKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="KCName" dataType="DT_WSTR" length="700" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCFirst]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact\LKP - KCKey.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input].Columns[KCFirst]"
+                      cachedDataType="wstr"
+                      cachedLength="700"
+                      cachedName="KCFirst"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCFirst]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">KCName</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Match Output].Columns[KCKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Match Output].Columns[KCKey]"
+                      name="KCKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">KCKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\LKP - ProblemKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - ProblemKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ProblemKey, UnitCode, SectionCode, ProblemName FROM dbo.Dim_Problem</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ProblemKey, UnitCode, SectionCode, ProblemName FROM dbo.Dim_Problem) [refTable]
+where [refTable].[ProblemName] = ? and [refTable].[UnitCode] = ? and [refTable].[SectionCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProblemKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UnitCode" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SectionCode" dataType="DT_WSTR" length="40" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProblemName" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemName]};#{Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[UnitCode]};#{Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[SectionCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact\LKP - ProblemKey.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input].Columns[UnitCode]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="UnitCode"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[UnitCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">UnitCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input].Columns[SectionCode]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="SectionCode"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[SectionCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SectionCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input].Columns[ProblemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProblemName"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemName]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ProblemName</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Match Output].Columns[ProblemKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Match Output].Columns[ProblemKey]"
+                      name="ProblemKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ProblemKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\LKP - StudentKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - StudentKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT StudentKey, StudentID FROM dbo.Dim_Student</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT StudentKey, StudentID FROM dbo.Dim_Student) [refTable]
+where [refTable].[StudentID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="StudentKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="StudentID" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[AnonStudentId]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact\LKP - StudentKey.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input].Columns[AnonStudentId]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AnonStudentId"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[AnonStudentId]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">StudentID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Match Output].Columns[StudentKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Match Output].Columns[StudentKey]"
+                      name="StudentKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">StudentKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLEDB Dst - Fact_StepAttempt"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Fact_StepAttempt]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[KCCount]"
+                      cachedDataType="ui1"
+                      cachedName="KCCount"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[KCCount]"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[KCCount]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[StartHour]"
+                      cachedDataType="ui1"
+                      cachedName="StartHour"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StartHour]"
+                      lineageId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output].Columns[StartHour]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[StudentKey]"
+                      cachedDataType="i4"
+                      cachedName="StudentKey"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StudentKey]"
+                      lineageId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Match Output].Columns[StudentKey]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[ProblemKey]"
+                      cachedDataType="i4"
+                      cachedName="ProblemKey"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[ProblemKey]"
+                      lineageId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Match Output].Columns[ProblemKey]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[KCKey]"
+                      cachedDataType="i4"
+                      cachedName="KCKey"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[KCKey]"
+                      lineageId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Match Output].Columns[KCKey]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[RowIDInt]"
+                      cachedDataType="i4"
+                      cachedName="RowIDInt"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[RowIDInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[ProblemViewInt]"
+                      cachedDataType="i2"
+                      cachedName="ProblemViewInt"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[ProblemView]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[ProblemViewInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[StepStartTS]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="StepStartTS"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepStartTime]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepStartTS]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[FirstTransactionTS]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="FirstTransactionTS"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[FirstTransactionTime]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[CorrectStepDurationDec]"
+                      cachedDataType="numeric"
+                      cachedName="CorrectStepDurationDec"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[CorrectStepDurationSec]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[CorrectStepDurationDec]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[CorrectTransactionTS]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="CorrectTransactionTS"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[CorrectTransactionTime]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectTransactionTS]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[OpportunityInt]"
+                      cachedDataType="i4"
+                      cachedName="OpportunityInt"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[OpportunityCount]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[OpportunityInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[Target]"
+                      cachedDataType="ui1"
+                      cachedName="Target"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[CorrectFirstAttempt]"
+                      lineageId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output].Columns[Target]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[CorrectsInt]"
+                      cachedDataType="i2"
+                      cachedName="CorrectsInt"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[Corrects]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[CorrectsInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[HintsInt]"
+                      cachedDataType="i2"
+                      cachedName="HintsInt"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[Hints]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[HintsInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[IncorrectsInt]"
+                      cachedDataType="i2"
+                      cachedName="IncorrectsInt"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[Incorrects]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[IncorrectsInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[StepEndTS]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="StepEndTS"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepEndTime]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepEndTS]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[StepDurationDec]"
+                      cachedDataType="numeric"
+                      cachedName="StepDurationDec"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepDurationSec]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[StepDurationDec]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].Columns[ErrorStepDurationDec]"
+                      cachedDataType="numeric"
+                      cachedName="ErrorStepDurationDec"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[ErrorStepDurationSec]"
+                      lineageId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output].Columns[ErrorStepDurationDec]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepAttemptKey]"
+                      dataType="i4"
+                      name="StepAttemptKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
+                      dataType="i4"
+                      name="RowID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StudentKey]"
+                      dataType="i4"
+                      name="StudentKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[ProblemKey]"
+                      dataType="i4"
+                      name="ProblemKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[KCKey]"
+                      dataType="i4"
+                      name="KCKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StartHour]"
+                      dataType="ui1"
+                      name="StartHour" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[ProblemView]"
+                      dataType="i2"
+                      name="ProblemView" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepStartTime]"
+                      dataType="dbTimeStamp2"
+                      name="StepStartTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[FirstTransactionTime]"
+                      dataType="dbTimeStamp2"
+                      name="FirstTransactionTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[CorrectTransactionTime]"
+                      dataType="dbTimeStamp2"
+                      name="CorrectTransactionTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepEndTime]"
+                      dataType="dbTimeStamp2"
+                      name="StepEndTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepDurationSec]"
+                      dataType="numeric"
+                      name="StepDurationSec"
+                      precision="10"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[CorrectStepDurationSec]"
+                      dataType="numeric"
+                      name="CorrectStepDurationSec"
+                      precision="10"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[ErrorStepDurationSec]"
+                      dataType="numeric"
+                      name="ErrorStepDurationSec"
+                      precision="10"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[Incorrects]"
+                      dataType="i2"
+                      name="Incorrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[Hints]"
+                      dataType="i2"
+                      name="Hints" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[Corrects]"
+                      dataType="i2"
+                      name="Corrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[CorrectFirstAttempt]"
+                      dataType="ui1"
+                      name="CorrectFirstAttempt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[OpportunityCount]"
+                      dataType="i4"
+                      name="OpportunityCount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[KCCount]"
+                      dataType="ui1"
+                      name="KCCount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[SessionNo]"
+                      dataType="i4"
+                      name="SessionNo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input].ExternalColumns[StepInSession]"
+                      dataType="i4"
+                      name="StepInSession" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Fact\OLEDB Src - Staging"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLEDB Src - Staging"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT RowID, AnonStudentId, ProblemHierarchy, ProblemName, ProblemView,
+       TRY_CONVERT(datetime2(0), NULLIF(LEFT(StepStartTime,19),''))          AS StepStartTS,
+       TRY_CONVERT(datetime2(0), NULLIF(LEFT(FirstTransactionTime,19),''))   AS FirstTransactionTS,
+       TRY_CONVERT(datetime2(0), NULLIF(LEFT(CorrectTransactionTime,19),'')) AS CorrectTransactionTS,
+       TRY_CONVERT(datetime2(0), NULLIF(LEFT(StepEndTime,19),''))            AS StepEndTS,
+       StepDuration, CorrectStepDuration, ErrorStepDuration,
+       CorrectFirstAttempt, Incorrects, Hints, Corrects,
+       KCDefault, OpportunityDefault
+FROM dbo.stg_StepAttempt</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Fact\OLEDB Src - Staging.Connections[OleDbConnection]"
+                  connectionManagerID="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_OLEDB_EduFatigueDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[RowID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[RowID]"
+                      length="20"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[RowID]"
+                      name="RowID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[AnonStudentId]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[AnonStudentId]"
+                      length="20"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[AnonStudentId]"
+                      name="AnonStudentId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
+                      length="200"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemHierarchy]"
+                      name="ProblemHierarchy"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
+                      length="100"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemName]"
+                      name="ProblemName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemView]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ProblemView]"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ProblemView]"
+                      name="ProblemView"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepDuration]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[StepDuration]"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepDuration]"
+                      name="StepDuration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectStepDuration]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[CorrectStepDuration]"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectStepDuration]"
+                      name="CorrectStepDuration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ErrorStepDuration]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ErrorStepDuration]"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[ErrorStepDuration]"
+                      name="ErrorStepDuration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectFirstAttempt]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[CorrectFirstAttempt]"
+                      length="5"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectFirstAttempt]"
+                      name="CorrectFirstAttempt"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Incorrects]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[Incorrects]"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Incorrects]"
+                      name="Incorrects"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Hints]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[Hints]"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Hints]"
+                      name="Hints"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Corrects]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[Corrects]"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[Corrects]"
+                      name="Corrects"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[KCDefault]"
+                      length="2000"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[KCDefault]"
+                      name="KCDefault"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[OpportunityDefault]"
+                      length="200"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[OpportunityDefault]"
+                      name="OpportunityDefault"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepStartTS]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[StepStartTS]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepStartTS]"
+                      name="StepStartTS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[FirstTransactionTS]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[FirstTransactionTS]"
+                      name="FirstTransactionTS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectTransactionTS]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[CorrectTransactionTS]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[CorrectTransactionTS]"
+                      name="CorrectTransactionTS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepEndTS]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[StepEndTS]"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].Columns[StepEndTS]"
+                      name="StepEndTS"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[RowID]"
+                      dataType="wstr"
+                      length="20"
+                      name="RowID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[AnonStudentId]"
+                      dataType="wstr"
+                      length="20"
+                      name="AnonStudentId" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="200"
+                      name="ProblemHierarchy" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ProblemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProblemName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ProblemView]"
+                      dataType="wstr"
+                      length="10"
+                      name="ProblemView" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[StepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      name="StepDuration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[CorrectStepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      name="CorrectStepDuration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[ErrorStepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      name="ErrorStepDuration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[CorrectFirstAttempt]"
+                      dataType="wstr"
+                      length="5"
+                      name="CorrectFirstAttempt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[Incorrects]"
+                      dataType="wstr"
+                      length="10"
+                      name="Incorrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[Hints]"
+                      dataType="wstr"
+                      length="10"
+                      name="Hints" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[Corrects]"
+                      dataType="wstr"
+                      length="10"
+                      name="Corrects" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[KCDefault]"
+                      dataType="wstr"
+                      length="2000"
+                      name="KCDefault" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[OpportunityDefault]"
+                      dataType="wstr"
+                      length="200"
+                      name="OpportunityDefault" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[StepStartTS]"
+                      dataType="dbTimeStamp2"
+                      name="StepStartTS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[FirstTransactionTS]"
+                      dataType="dbTimeStamp2"
+                      name="FirstTransactionTS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[CorrectTransactionTS]"
+                      dataType="dbTimeStamp2"
+                      name="CorrectTransactionTS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output].ExternalColumns[StepEndTS]"
+                      dataType="dbTimeStamp2"
+                      name="StepEndTS" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[RowID]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[RowID]"
+                      name="RowID" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[AnonStudentId]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[AnonStudentId]"
+                      name="AnonStudentId" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ProblemHierarchy]"
+                      name="ProblemHierarchy" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ProblemName]"
+                      name="ProblemName" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ProblemView]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ProblemView]"
+                      name="ProblemView" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[StepStartTS]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[StepStartTS]"
+                      name="StepStartTS" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[FirstTransactionTS]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[FirstTransactionTS]"
+                      name="FirstTransactionTS" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[CorrectTransactionTS]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[CorrectTransactionTS]"
+                      name="CorrectTransactionTS" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[StepEndTS]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[StepEndTS]"
+                      name="StepEndTS" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[StepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[StepDuration]"
+                      name="StepDuration" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[CorrectStepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[CorrectStepDuration]"
+                      name="CorrectStepDuration" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ErrorStepDuration]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ErrorStepDuration]"
+                      name="ErrorStepDuration" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[CorrectFirstAttempt]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[CorrectFirstAttempt]"
+                      name="CorrectFirstAttempt" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[Incorrects]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[Incorrects]"
+                      name="Incorrects" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[Hints]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[Hints]"
+                      name="Hints" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[Corrects]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[Corrects]"
+                      name="Corrects" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[KCDefault]"
+                      dataType="wstr"
+                      length="2000"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[KCDefault]"
+                      name="KCDefault" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[OpportunityDefault]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[OpportunityDefault]"
+                      name="OpportunityDefault" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output]"
+              endId="Package\DFT - Load Fact\DER - Convert Types.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output1]"
+              endId="Package\DFT - Load Fact\DER - Date Key and Hour.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output2]"
+              endId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load Fact.Paths[Lookup Match Output]"
+              endId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load Fact.Paths[Lookup Match Output1]"
+              endId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load Fact.Paths[Lookup Match Output2]"
+              endId="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load Fact\LKP - KCKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load Fact.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load Fact\DER - Derive Text Columns.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load Fact\OLEDB Src - Staging.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Fact"
+          TopLeft="191.874991422519,82.1052622563952" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Fact">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\DFT - Load Fact\OLEDB Src - Staging"
+          TopLeft="293.749986868352,13.6842103760659" />
+        <NodeLayout
+          Size="210.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact\DER - Derive Text Columns"
+          TopLeft="276.874987622723,106.05263041451" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[OLE DB Source Output]"
+          TopLeft="382.979153912204,56.3508770427325">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.7017533717779"
+              Start="0,0"
+              End="0,42.2017533717779">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.2017533717779" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\DFT - Load Fact\DER - Convert Types"
+          TopLeft="291.874986952171,196.368418896545" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output]"
+          TopLeft="382.041653954114,148.719297081177">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.6491218153681"
+              Start="0,0"
+              End="0,40.1491218153681">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1491218153681" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="201.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Fact\DER - Date Key and Hour"
+          TopLeft="281.874987399206,282.57894426576" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output1]"
+          TopLeft="382.208320509022,239.035085563212">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.5438587025482"
+              Start="0,0"
+              End="0,36.0438587025482">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.0438587025482" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\DFT - Load Fact\LKP - StudentKey"
+          TopLeft="637.49997150153,281.210523228153" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output2]"
+          TopLeft="483.208320732539,303.22806708029">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="154.291650768991,0"
+              Start="0,0"
+              End="146.791650768991,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="146.791650768991,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact\LKP - ProblemKey"
+          TopLeft="634.999971613289,204.578945122185" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup Match Output]"
+          TopLeft="718.916638224076,281.210523228153">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-33.9649114393022"
+              Start="0,0"
+              End="0,-26.4649114393022">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-26.4649114393022" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,-19.0371432196511,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\DFT - Load Fact\LKP - KCKey"
+          TopLeft="641.249971333892,109.473683008527" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup Match Output1]"
+          TopLeft="715.458304806924,204.578945122185">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-52.438595446991"
+              Start="0,0"
+              End="0,-44.938595446991">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-44.938595446991" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,-28.2739852234955,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="229.333333333334,42.6666666666667"
+          Id="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt"
+          TopLeft="593.749973457307,28.052631270935" />
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup Match Output2]"
+          TopLeft="710.4999723956,109.473683008527">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-38.7543850709253"
+              Start="0,0"
+              End="0,-31.2543850709253">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-31.2543850709253" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,-21.4318800354626,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact\OLEDB Src - Staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact\LKP - StudentKey">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact\LKP - ProblemKey">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact\LKP - KCKey">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
