@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="30"
-  DTS:VersionGUID="{BAAB84F0-5E43-4FD8-A36A-5F7841B963C4}">
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{9B5DB9AC-DE2F-4F6A-B82E-635633B058BE}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -4127,37 +4127,37 @@ FROM dbo.stg_StepAttempt</property>
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - Derive Text Columns.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output6]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output1]"
               endId="Package\DFT - Load Fact\UNION - All Rejects.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - No Match Problem.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output5]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output2]"
               endId="Package\DFT - Load Fact\UNION - All Rejects.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - No Match Student.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output7]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output3]"
               endId="Package\DFT - Load Fact\UNION - All Rejects.Inputs[Union All Input 4]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - No Match KC.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output3]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output4]"
               endId="Package\DFT - Load Fact\CSPL - Reject Check.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - Reject Reason.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output4]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output5]"
               endId="Package\DFT - Load Fact\OLEDB Dst - Rejects.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - Reject Package Name.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output2]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output6]"
               endId="Package\DFT - Load Fact\LKP - StudentKey.Inputs[Lookup Input]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - Date Key and Hour.Outputs[Derived Column Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Derived Column Output1]"
+              refId="Package\DFT - Load Fact.Paths[Derived Column Output7]"
               endId="Package\DFT - Load Fact\DER - Date Key and Hour.Inputs[Derived Column Input]"
               name="Derived Column Output"
               startId="Package\DFT - Load Fact\DER - Convert Types.Outputs[Derived Column Output]" />
@@ -4167,12 +4167,12 @@ FROM dbo.stg_StepAttempt</property>
               name="Good Rows"
               startId="Package\DFT - Load Fact\CSPL - Reject Check.Outputs[Good Rows]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Lookup Match Output1]"
+              refId="Package\DFT - Load Fact.Paths[Lookup Match Output]"
               endId="Package\DFT - Load Fact\LKP - KCKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\DFT - Load Fact\LKP - ProblemKey.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\DFT - Load Fact.Paths[Lookup Match Output]"
+              refId="Package\DFT - Load Fact.Paths[Lookup Match Output1]"
               endId="Package\DFT - Load Fact\LKP - ProblemKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\DFT - Load Fact\LKP - StudentKey.Outputs[Lookup Match Output]" />
@@ -4215,7 +4215,34 @@ FROM dbo.stg_StepAttempt</property>
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Clear Fact"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CA3DAB0B-FA48-4A26-B815-E36E16A5D291}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Clear Fact"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EDBCFB11-9291-4D6C-B3AE-7FAE678A77DC}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Fact_StepAttempt;&#xA;&#xA;DBCC CHECKIDENT ('dbo.Fact_StepAttempt', RESEED, 0);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0EE3D8C8-AE73-4155-B57F-25917767A5F0}"
+      DTS:From="Package\SQL - Clear Fact"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Load Fact" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
 <!--If you manually edit this section and make a mistake, you can delete it. -->
@@ -4227,11 +4254,37 @@ FROM dbo.stg_StepAttempt</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="157.333333333334,42.6666666666667"
+          Size="157.6,42.4"
           Id="Package\DFT - Load Fact"
-          TopLeft="191.874991422519,82.1052622563952" />
+          TopLeft="191.041658134717,143.638595161833" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\SQL - Clear Fact"
+          TopLeft="194.166656057868,65.8666662086381" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="271.004157096293,107.466666208638">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.1719289531954"
+              Start="0,0"
+              End="0,28.6719289531954">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.6719289531954" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -4241,203 +4294,115 @@ FROM dbo.stg_StepAttempt</property>
       <GraphLayout
         Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="210,90.6666666666667"
-          Id="Package\DFT - Load Fact\OLEDB Src - Staging"
-          TopLeft="35.0694428767181,36.4912276695089" />
-        <NodeLayout
-          Size="210.666666666667,42.6666666666667"
+          Size="210.4,42.4"
           Id="Package\DFT - Load Fact\DER - Derive Text Columns"
           TopLeft="255.972210779373,91.9122796925756" />
         <NodeLayout
-          Size="180,42.6666666666667"
-          Id="Package\DFT - Load Fact\DER - Convert Types"
-          TopLeft="302.499986477197,198.64912062589" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output]"
-          TopLeft="393.79165418384,134.578946359242">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,64.0701742666473"
-              Start="0,0"
-              End="0,56.5701742666473">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,56.5701742666473" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="230.4,91.2"
+          Id="Package\DFT - Load Fact\OLEDB Dst - Rejects"
+          TopLeft="1163.57137655573,449.124472930022" />
         <NodeLayout
-          Size="201.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Fact\DER - Date Key and Hour"
-          TopLeft="285.833320555588,355.105259258909" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output1]"
-          TopLeft="392.499986477197,241.315787292556">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-38.2222214771645,113.789471966353"
-              Start="0,0"
-              End="-38.2222214771645,106.289471966353">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,63.735388700076" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,63.735388700076"
-                    Point2="0,67.735388700076"
-                    Point3="-4,67.735388700076" />
-                  <mssgle:LineSegment
-                    End="-34.2222214771645,67.735388700076" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-34.2222214771645,67.735388700076"
-                    Point2="-38.2222214771645,67.735388700076"
-                    Point3="-38.2222214771645,71.735388700076" />
-                  <mssgle:LineSegment
-                    End="-38.2222214771645,106.289471966353" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="209.6,90.4"
+          Id="Package\DFT - Load Fact\OLEDB Src - Staging"
+          TopLeft="35.0694428767181,36.4912276695089" />
         <NodeLayout
-          Size="164,42"
-          Id="Package\DFT - Load Fact\LKP - StudentKey"
-          TopLeft="523.124976614491,209.140348580873" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output2]"
-          TopLeft="418.722209444477,355.105259258909">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="160.402767170014,-103.964910678036"
-              Start="0,0"
-              End="160.402767170014,-96.4649106780358">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-47.8674499068519" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-47.8674499068519"
-                    Point2="0,-51.8674499068519"
-                    Point3="4,-51.8674499068519" />
-                  <mssgle:LineSegment
-                    End="156.402767170014,-51.8674499068519" />
-                  <mssgle:CubicBezierSegment
-                    Point1="156.402767170014,-51.8674499068519"
-                    Point2="160.402767170014,-51.8674499068519"
-                    Point3="160.402767170014,-55.8674499068519" />
-                  <mssgle:LineSegment
-                    End="160.402767170014,-96.4649106780358" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="173.6,42.4"
+          Id="Package\DFT - Load Fact\UNION - All Rejects"
+          TopLeft="622.991043578701,463.98983069531" />
         <NodeLayout
-          Size="166.666666666667,42.6666666666667"
+          Size="166.4,42.4"
           Id="Package\DFT - Load Fact\LKP - ProblemKey"
           TopLeft="548.958308792984,48.0467830981869" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Lookup Match Output]"
-          TopLeft="605.486087148182,209.140348580873">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,-118.42689881602"
-              Start="0,0"
-              End="0,-110.92689881602">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-110.92689881602" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,-61.2681369080098,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
-          Size="142.666666666667,42.6666666666667"
+          Size="174.4,42.4"
+          Id="Package\DFT - Load Fact\DER - No Match KC"
+          TopLeft="1008.95481759429,272.155623876049" />
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\DFT - Load Fact\DER - Reject Reason"
+          TopLeft="42.5694425414419,198.953214189802" />
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\DFT - Load Fact\LKP - StudentKey"
+          TopLeft="523.124976614491,209.140348580873" />
+        <NodeLayout
+          Size="201.6,42.4"
+          Id="Package\DFT - Load Fact\DER - Date Key and Hour"
+          TopLeft="285.833320555588,355.105259258909" />
+        <NodeLayout
+          Size="180,42.4"
+          Id="Package\DFT - Load Fact\DER - Convert Types"
+          TopLeft="302.499986477197,198.64912062589" />
+        <NodeLayout
+          Size="217.6,42.4"
+          Id="Package\DFT - Load Fact\DER - Reject Package Name"
+          TopLeft="599.404735109282,553.428565352035" />
+        <NodeLayout
+          Size="200,42.4"
+          Id="Package\DFT - Load Fact\DER - No Match Problem"
+          TopLeft="791.475659062725,227.010231447561" />
+        <NodeLayout
+          Size="229.6,92.8"
+          Id="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt"
+          TopLeft="1154.79161504346,28.6608183987601" />
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\DFT - Load Fact\DER - No Match Student"
+          TopLeft="507.322894233435,363.450944181677" />
+        <NodeLayout
+          Size="180,42.4"
+          Id="Package\DFT - Load Fact\CSPL - Reject Check"
+          TopLeft="70.7638857254966,459.029234726032" />
+        <NodeLayout
+          Size="142.4,42.4"
           Id="Package\DFT - Load Fact\LKP - KCKey"
           TopLeft="855.624961750583,51.0877187373127" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Lookup Match Output1]"
-          TopLeft="715.624975459651,70.9005842510831">
+          Id="Package\DFT - Load Fact.Paths[Union All Output 1]"
+          TopLeft="708.864556010658,506.656497361977">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="139.999986290932,0"
+              EndConnector="0,46.7720679900582"
               Start="0,0"
-              End="132.499986290932,0">
+              End="0,39.2720679900582">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="132.499986290932,0" />
+                    End="0,39.2720679900582" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="18.0586064267161,5,96.3827734375,11.609375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="229.333333333334,92.6666666666667"
-          Id="Package\DFT - Load Fact\OLEDB Dst - Fact_StepAttempt"
-          TopLeft="1154.79161504346,28.6608183987601" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Lookup Match Output2]"
-          TopLeft="998.29162841725,73.7076019013697">
+          Id="Package\DFT - Load Fact.Paths[Rejected]"
+          TopLeft="250.763885725497,482.842866044004">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="156.499986626208,0"
+              EndConnector="372.227157853204,0"
               Start="0,0"
-              End="148.999986626208,0">
+              End="364.727157853204,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="148.999986626208,0" />
+                    End="364.727157853204,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="26.3086065943542,5,96.3827734375,11.609375"
+              BoundingBox="162.920590645352,5,38.8859765625,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="181.333333333334,42"
-          Id="Package\DFT - Load Fact\DER - Reject Reason"
-          TopLeft="42.5694425414419,198.953214189802" />
         <EdgeLayout
           Id="Package\DFT - Load Fact.Paths[OLE DB Source Output]"
           TopLeft="136.652776042413,127.157894336176">
@@ -4458,158 +4423,6 @@ FROM dbo.stg_StepAttempt</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="180,42.6666666666667"
-          Id="Package\DFT - Load Fact\CSPL - Reject Check"
-          TopLeft="70.7638857254966,459.029234726032" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output3]"
-          TopLeft="132.666664133469,240.953214189802">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,218.076020536229"
-              Start="0,0"
-              End="0,210.576020536229">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,210.576020536229" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="217.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Fact\DER - Reject Package Name"
-          TopLeft="599.404735109282,553.428565352035" />
-        <NodeLayout
-          Size="230,91.3333333333334"
-          Id="Package\DFT - Load Fact\OLEDB Dst - Rejects"
-          TopLeft="1163.57137655573,449.124472930022" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output4]"
-          TopLeft="816.738068442615,574.761898685368">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="346.833308113118,-79.9707590886794"
-              Start="0,0"
-              End="339.333308113118,-79.9707590886794">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="169.416654056559,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="169.416654056559,0"
-                    Point2="173.416654056559,0"
-                    Point3="173.416654056559,-4" />
-                  <mssgle:LineSegment
-                    End="173.416654056559,-75.9707590886794" />
-                  <mssgle:CubicBezierSegment
-                    Point1="173.416654056559,-75.9707590886794"
-                    Point2="173.416654056559,-79.9707590886794"
-                    Point3="177.416654056559,-79.9707590886794" />
-                  <mssgle:LineSegment
-                    End="339.333308113118,-79.9707590886794" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="196.666666666667,42"
-          Id="Package\DFT - Load Fact\DER - No Match Student"
-          TopLeft="507.322894233435,363.450944181677" />
-        <NodeLayout
-          Size="200,42.6666666666667"
-          Id="Package\DFT - Load Fact\DER - No Match Problem"
-          TopLeft="791.475659062725,227.010231447561" />
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\DFT - Load Fact\DER - No Match KC"
-          TopLeft="1008.95481759429,272.155623876049" />
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Lookup No Match Output]"
-          TopLeft="926.958295083916,93.7543854039793">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="169.329855843706,178.40123847207"
-              Start="0,0"
-              End="169.329855843706,170.90123847207">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,85.200619236035" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,85.200619236035"
-                    Point2="0,89.200619236035"
-                    Point3="4,89.200619236035" />
-                  <mssgle:LineSegment
-                    End="165.329855843706,89.200619236035" />
-                  <mssgle:CubicBezierSegment
-                    Point1="165.329855843706,89.200619236035"
-                    Point2="169.329855843706,89.200619236035"
-                    Point3="169.329855843706,93.200619236035" />
-                  <mssgle:LineSegment
-                    End="169.329855843706,170.90123847207" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="28.8585412031028,94.200619236035,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Lookup No Match Output1]"
-          TopLeft="658.736086570762,90.7134497648536">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="232.739572491963,136.296781682707"
-              Start="0,0"
-              End="232.739572491963,128.796781682707">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,51.2963171327624" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,51.2963171327624"
-                    Point2="0,55.2963171327624"
-                    Point3="4,55.2963171327624" />
-                  <mssgle:LineSegment
-                    End="228.739572491963,55.2963171327624" />
-                  <mssgle:CubicBezierSegment
-                    Point1="228.739572491963,55.2963171327624"
-                    Point2="232.739572491963,55.2963171327624"
-                    Point3="232.739572491963,59.2963171327624" />
-                  <mssgle:LineSegment
-                    End="232.739572491963,128.796781682707" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="60.5633995272313,60.2963171327624,111.6127734375,11.609375"
-              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -4649,6 +4462,150 @@ FROM dbo.stg_StepAttempt</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup No Match Output1]"
+          TopLeft="658.736086570762,90.7134497648536">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="232.739572491963,136.296781682707"
+              Start="0,0"
+              End="232.739572491963,128.796781682707">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.2963171327624" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,51.2963171327624"
+                    Point2="0,55.2963171327624"
+                    Point3="4,55.2963171327624" />
+                  <mssgle:LineSegment
+                    End="228.739572491963,55.2963171327624" />
+                  <mssgle:CubicBezierSegment
+                    Point1="228.739572491963,55.2963171327624"
+                    Point2="232.739572491963,55.2963171327624"
+                    Point3="232.739572491963,59.2963171327624" />
+                  <mssgle:LineSegment
+                    End="232.739572491963,128.796781682707" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="60.5633995272315,60.2963171327624,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup No Match Output]"
+          TopLeft="926.958295083916,93.7543854039793">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="169.329855843706,178.40123847207"
+              Start="0,0"
+              End="169.329855843706,170.90123847207">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,85.200619236035" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,85.200619236035"
+                    Point2="0,89.200619236035"
+                    Point3="4,89.200619236035" />
+                  <mssgle:LineSegment
+                    End="165.329855843706,89.200619236035" />
+                  <mssgle:CubicBezierSegment
+                    Point1="165.329855843706,89.200619236035"
+                    Point2="169.329855843706,89.200619236035"
+                    Point3="169.329855843706,93.200619236035" />
+                  <mssgle:LineSegment
+                    End="169.329855843706,170.90123847207" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="28.858541203103,94.200619236035,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup Match Output2]"
+          TopLeft="998.29162841725,73.7076019013697">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="156.499986626208,0"
+              Start="0,0"
+              End="148.999986626208,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="148.999986626208,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="26.308606594354,5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup Match Output1]"
+          TopLeft="605.486087148182,209.140348580873">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-118.42689881602"
+              Start="0,0"
+              End="0,-110.92689881602">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-110.92689881602" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,-61.26813690801,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Lookup Match Output]"
+          TopLeft="715.624975459651,70.9005842510831">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="139.999986290932,0"
+              Start="0,0"
+              End="132.499986290932,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="132.499986290932,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="18.058606426716,5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\DFT - Load Fact.Paths[Good Rows]"
           TopLeft="189.430552392163,459.029234726032">
           <EdgeLayout.Curve>
@@ -4684,60 +4641,32 @@ FROM dbo.stg_StepAttempt</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="173.333333333334,42.6666666666667"
-          Id="Package\DFT - Load Fact\UNION - All Rejects"
-          TopLeft="622.991043578701,463.98983069531" />
         <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Rejected]"
-          TopLeft="250.763885725497,482.842866044004">
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output7]"
+          TopLeft="392.499986477197,241.315787292556">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="372.227157853204,0"
+              EndConnector="-38.2222214771645,113.789471966353"
               Start="0,0"
-              End="364.727157853204,0">
+              End="-38.2222214771645,106.289471966353">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="364.727157853204,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="162.920590645352,5,38.8859765625,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output5]"
-          TopLeft="605.656227566769,405.450944181677">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="62.6681493452658,58.5388865136329"
-              Start="0,0"
-              End="62.6681493452658,51.0388865136329">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.4346224584458" />
+                    End="0,63.735388700076" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,34.4346224584458"
-                    Point2="0,38.4346224584458"
-                    Point3="4,38.4346224584458" />
+                    Point1="0,63.735388700076"
+                    Point2="0,67.735388700076"
+                    Point3="-4,67.735388700076" />
                   <mssgle:LineSegment
-                    End="58.6681493452658,38.4346224584458" />
+                    End="-34.2222214771645,67.735388700076" />
                   <mssgle:CubicBezierSegment
-                    Point1="58.6681493452658,38.4346224584458"
-                    Point2="62.6681493452658,38.4346224584458"
-                    Point3="62.6681493452658,42.4346224584458" />
+                    Point1="-34.2222214771645,67.735388700076"
+                    Point2="-38.2222214771645,67.735388700076"
+                    Point3="-38.2222214771645,71.735388700076" />
                   <mssgle:LineSegment
-                    End="62.6681493452658,51.0388865136329" />
+                    End="-38.2222214771645,106.289471966353" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4748,30 +4677,30 @@ FROM dbo.stg_StepAttempt</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\DFT - Load Fact.Paths[Derived Column Output6]"
-          TopLeft="891.475659062725,269.676898114227">
+          TopLeft="418.722209444477,355.105259258909">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-181.817948817357,194.312932581083"
+              EndConnector="160.402767170014,-103.964910678036"
               Start="0,0"
-              End="-181.817948817357,186.812932581083">
+              End="160.402767170014,-96.4649106780358">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,93.1564662905414" />
+                    End="0,-47.8674499068519" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,93.1564662905414"
-                    Point2="0,97.1564662905414"
-                    Point3="-4,97.1564662905414" />
+                    Point1="0,-47.8674499068519"
+                    Point2="0,-51.8674499068519"
+                    Point3="4,-51.8674499068519" />
                   <mssgle:LineSegment
-                    End="-177.817948817357,97.1564662905414" />
+                    End="156.402767170014,-51.8674499068519" />
                   <mssgle:CubicBezierSegment
-                    Point1="-177.817948817357,97.1564662905414"
-                    Point2="-181.817948817357,97.1564662905414"
-                    Point3="-181.817948817357,101.156466290541" />
+                    Point1="156.402767170014,-51.8674499068519"
+                    Point2="160.402767170014,-51.8674499068519"
+                    Point3="160.402767170014,-55.8674499068519" />
                   <mssgle:LineSegment
-                    End="-181.817948817357,186.812932581083" />
+                    End="160.402767170014,-96.4649106780358" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4781,7 +4710,63 @@ FROM dbo.stg_StepAttempt</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Derived Column Output7]"
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output5]"
+          TopLeft="816.738068442615,574.761898685368">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="346.833308113118,-79.9707590886794"
+              Start="0,0"
+              End="339.333308113118,-79.9707590886794">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="169.416654056559,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="169.416654056559,0"
+                    Point2="173.416654056559,0"
+                    Point3="173.416654056559,-4" />
+                  <mssgle:LineSegment
+                    End="173.416654056559,-75.9707590886794" />
+                  <mssgle:CubicBezierSegment
+                    Point1="173.416654056559,-75.9707590886794"
+                    Point2="173.416654056559,-79.9707590886794"
+                    Point3="177.416654056559,-79.9707590886794" />
+                  <mssgle:LineSegment
+                    End="339.333308113118,-79.9707590886794" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output4]"
+          TopLeft="132.666664133469,240.953214189802">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,218.076020536229"
+              Start="0,0"
+              End="0,210.576020536229">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,210.576020536229" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output3]"
           TopLeft="1096.28815092762,314.822290542716">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -4815,19 +4800,87 @@ FROM dbo.stg_StepAttempt</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\DFT - Load Fact.Paths[Union All Output 1]"
-          TopLeft="708.864556010658,506.656497361977">
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output2]"
+          TopLeft="605.656227566769,405.450944181677">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,46.7720679900582"
+              EndConnector="62.6681493452658,58.5388865136329"
               Start="0,0"
-              End="0,39.2720679900582">
+              End="62.6681493452658,51.0388865136329">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,39.2720679900582" />
+                    End="0,34.4346224584458" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.4346224584458"
+                    Point2="0,38.4346224584458"
+                    Point3="4,38.4346224584458" />
+                  <mssgle:LineSegment
+                    End="58.6681493452658,38.4346224584458" />
+                  <mssgle:CubicBezierSegment
+                    Point1="58.6681493452658,38.4346224584458"
+                    Point2="62.6681493452658,38.4346224584458"
+                    Point3="62.6681493452658,42.4346224584458" />
+                  <mssgle:LineSegment
+                    End="62.6681493452658,51.0388865136329" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output1]"
+          TopLeft="891.475659062725,269.676898114227">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-181.817948817357,194.312932581083"
+              Start="0,0"
+              End="-181.817948817357,186.812932581083">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,93.1564662905414" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,93.1564662905414"
+                    Point2="0,97.1564662905414"
+                    Point3="-4,97.1564662905414" />
+                  <mssgle:LineSegment
+                    End="-177.817948817357,97.1564662905414" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-177.817948817357,97.1564662905414"
+                    Point2="-181.817948817357,97.1564662905414"
+                    Point3="-181.817948817357,101.156466290541" />
+                  <mssgle:LineSegment
+                    End="-181.817948817357,186.812932581083" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Fact.Paths[Derived Column Output]"
+          TopLeft="393.79165418384,134.578946359242">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,64.0701742666473"
+              Start="0,0"
+              End="0,56.5701742666473">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,56.5701742666473" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4840,31 +4893,21 @@ FROM dbo.stg_StepAttempt</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact\OLEDB Src - Staging">
+    design-time-name="Package\DFT - Load Fact\OLEDB Dst - Rejects">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact\LKP - StudentKey">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q2:string">Table</Value>
       </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Fact\OLEDB Src - Staging">
+    <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
@@ -4876,7 +4919,7 @@ FROM dbo.stg_StepAttempt</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -4886,7 +4929,7 @@ FROM dbo.stg_StepAttempt</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4894,12 +4937,12 @@ FROM dbo.stg_StepAttempt</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact\LKP - KCKey">
+    design-time-name="Package\DFT - Load Fact\LKP - StudentKey">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -4909,7 +4952,7 @@ FROM dbo.stg_StepAttempt</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4930,15 +4973,25 @@ FROM dbo.stg_StepAttempt</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load Fact\OLEDB Dst - Rejects">
+    design-time-name="Package\DFT - Load Fact\LKP - KCKey">
     <Properties>
       <Property>
-        <Name>DataSourceViewID</Name>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q2:string">Table</Value>
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
