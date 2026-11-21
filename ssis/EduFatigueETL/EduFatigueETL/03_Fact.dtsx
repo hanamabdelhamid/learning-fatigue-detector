@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="29"
-  DTS:VersionGUID="{A63DE3BF-1F3C-4FFC-8560-30A79E69CF61}">
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{BAAB84F0-5E43-4FD8-A36A-5F7841B963C4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -1720,7 +1720,7 @@ where [refTable].[StudentID] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
-                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  name="FastLoadMaxInsertCommitSize">100000</property>
               </properties>
               <connections>
                 <connection
