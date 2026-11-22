@@ -17,9 +17,9 @@ JOIN dbo.Dim_Date    d ON d.DateKey    = f.DateKey;
 GO
 
 -- 2) vw_ml_dataset: lagged features + target. Only values known BEFORE the step (no leakage).
---    Each OVER is written out in full (contract: no WINDOW). RowID/StudentKey are identifiers, not features.
+--    Each OVER is written out in full (contract: no WINDOW). RowID is identifier, not a feature.
 CREATE OR ALTER VIEW dbo.vw_ml_dataset AS
-SELECT f.RowID, f.StudentKey,
+SELECT f.RowID,
        LAG(f.CorrectFirstAttempt) OVER (PARTITION BY f.StudentKey ORDER BY f.FirstTransactionTime, f.RowID) AS PrevCorrect,
        LAG(f.Hints)               OVER (PARTITION BY f.StudentKey ORDER BY f.FirstTransactionTime, f.RowID) AS PrevHints,
        LAG(f.Incorrects)          OVER (PARTITION BY f.StudentKey ORDER BY f.FirstTransactionTime, f.RowID) AS PrevIncorrects,
