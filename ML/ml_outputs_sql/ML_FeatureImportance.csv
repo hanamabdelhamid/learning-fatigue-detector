@@ -1,0 +1,12 @@
+Feature,Importance
+StudentKCAccSoFar,0.7504
+KCFailRate,0.1207
+PrevCorrect,0.0648
+PrevHints,0.0321
+AccLast10,0.0299
+StepInSession,0.0013
+PrevIncorrects,0.0008
+AccSoFar,0.0
+PrevStepDurationSec,0.0
+ProblemView,0.0
+OpportunityCount,0.0

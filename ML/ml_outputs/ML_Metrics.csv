@@ -1,7 +1,0 @@
-Metric,Value
-"Precision (not correct, class 0)",0.4313
-"Recall (not correct, class 0)",0.5719
-"F1 (not correct, class 0)",0.4918
-AUC,0.7324
-Accuracy (model),0.7205
-Baseline accuracy (always predict correct),0.7636
