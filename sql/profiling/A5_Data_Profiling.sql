@@ -1,7 +1,6 @@
 USE EduFatigueDW;
 GO
 
-
 SELECT
     COUNT(*) AS TotalRows,
 
@@ -34,7 +33,6 @@ SELECT
     END) AS MissingDurationOnly
 
 FROM dbo.stg_StepAttempt;
-
 
 
 
